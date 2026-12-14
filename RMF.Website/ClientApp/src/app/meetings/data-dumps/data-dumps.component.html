@@ -1,0 +1,40 @@
+<app-page-header class="fixed"></app-page-header>
+<app-page-main-menu class="fixed"></app-page-main-menu>
+<div id="sidebar" class="show">
+  <div class="list-group border-0 text-xs-left">
+    <a href="#data-dumps" class="list-group-item d-inline-block drop-down collapsed" data-toggle="collapse" aria-expanded="true">Quarterly Data Dumps</a>
+    <div id="data-dumps" class="collapse show" data-parent="#sidebar">
+      <a *ngFor="let dataDump of dataDumps.dataDumps" href="javascript:void(0)" (click)="scrollTo(dataDump.date)" class="list-group-item">{{dataDump.date}}</a>
+    </div>
+  </div>
+</div>
+<div id="content-container">
+  <div id="content" class="container-fluid">
+    <div class="row">
+      <div id="content-title-wrap" class="col-12">
+        <h1 class="content-title">Quarterly Data Dumps</h1>
+        <button id="sidebar-toggle" class="navbar-toggler navbar-light" title="Toggle sidebar" type="button">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="content-description-wrap" class="content-text">
+          <p>Here you will find quarterly data dumps of our meeting database. The files are in CSV format.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="content-text">
+          <div *ngFor="let dataDump of dataDumps.dataDumps">
+            <h2 id="{{dataDump.date}}">{{dataDump.date}}</h2>
+            <ul>
+              <li *ngFor="let filename of dataDump.filenames"><a href="{{dataDumps.path}}{{filename}}">{{filename}}</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <app-page-footer></app-page-footer>
+  </div>
+</div>
+<app-cookie-consent></app-cookie-consent>
+

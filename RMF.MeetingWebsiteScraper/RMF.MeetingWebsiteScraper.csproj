@@ -1,0 +1,377 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{658E34A8-DED9-4D79-9A11-1E2D89FC489C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>RMF.MeetingWebsiteScraper</RootNamespace>
+    <AssemblyName>RMF.MeetingWebsiteScraper</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <LangVersion>8.0</LangVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Exceptions\ServiceUnavailableException.cs" />
+    <Compile Include="Files\City.cs" />
+    <Compile Include="Scrapers\OA\LocaleJson.cs" />
+    <Compile Include="Scrapers\OA\RegionJson.cs" />
+    <Compile Include="WebServices\IProxy.cs" />
+    <Compile Include="WebServices\Proxy.cs" />
+    <Compile Include="Scrapers\AA\Ireland\MeetingScraper.cs" />
+    <Compile Include="Scrapers\AA\Ireland\RegionScraper.cs" />
+    <Compile Include="Scrapers\CA\Ireland\MeetingScraper.cs" />
+    <Compile Include="Scrapers\CA\Ireland\RegionScraper.cs" />
+    <Compile Include="Scrapers\NA\Ireland\MeetingScraper.cs" />
+    <Compile Include="Scrapers\NA\Ireland\RegionScraper.cs" />
+    <Compile Include="Scrapers\OA\Ireland\MeetingScraper.cs" />
+    <Compile Include="Scrapers\OA\Ireland\RegionScraper.cs" />
+    <Compile Include="Scrapers\RegionScraperBase.cs" />
+    <Compile Include="Scrapers\ScraperBase.cs" />
+    <Compile Include="Utils\FilePathHelper.cs" />
+    <Compile Include="Models\GeoLocation.cs" />
+    <Compile Include="Scrapers\CA\Scotland\MeetingScraper.cs" />
+    <Compile Include="Scrapers\CA\Scotland\RegionScraper.cs" />
+    <Compile Include="Scrapers\OA\MeetingScraperBase.cs" />
+    <Compile Include="Scrapers\OA\RegionScraperBase.cs" />
+    <Compile Include="Scrapers\OA\Scotland\MeetingScraper.cs" />
+    <Compile Include="Scrapers\OA\Scotland\RegionScraper.cs" />
+    <Compile Include="Scrapers\OA\Wales\MeetingScraper.cs" />
+    <Compile Include="Scrapers\OA\Wales\RegionScraper.cs" />
+    <Compile Include="Utils\GuidUtil.cs" />
+    <Compile Include="WebServices\GeoLocations\UK\NominatimResult.cs" />
+    <Compile Include="WebServices\GeoLocations\UK\PostcodeIoDetails.cs" />
+    <Compile Include="WebServices\GeoLocations\UK\PostcodeIoResult.cs" />
+    <Compile Include="Models\Website.cs" />
+    <Compile Include="Models\Organisation.cs" />
+    <Compile Include="Models\Meeting.cs" />
+    <Compile Include="Models\Region.cs" />
+    <Compile Include="OptionWindow.xaml.cs">
+      <DependentUpon>OptionWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Scrapers\AA\GB\MeetingScraper.cs" />
+    <Compile Include="Scrapers\AA\GB\RegionScraper.cs" />
+    <Compile Include="Scrapers\CA\UK\MeetingScraper.cs" />
+    <Compile Include="Scrapers\CA\UK\RegionScraper.cs" />
+    <Compile Include="WebServices\GeoLocations\IGeoLocationService.cs" />
+    <Compile Include="WebServices\GeoLocations\UK\PostcodeIoResults.cs" />
+    <Compile Include="WebServices\GeoLocations\UK\GeoLocationService.cs" />
+    <Compile Include="Scrapers\MeetingScraperBase.cs" />
+    <Compile Include="Scrapers\OA\England\MeetingScraper.cs" />
+    <Compile Include="Scrapers\OA\England\RegionScraper.cs" />
+    <Compile Include="Files\OrganisationReader.cs" />
+    <Compile Include="Dialogs\FolderBrowserDialog.cs" />
+    <Compile Include="Files\IOrganisationReader.cs" />
+    <Compile Include="Dialogs\IFolderBrowserDialog.cs" />
+    <Compile Include="Dialogs\ISaveFileDialog.cs" />
+    <Compile Include="Scrapers\IMeetingScraper.cs" />
+    <Compile Include="Scrapers\IRegionScraper.cs" />
+    <Compile Include="Scrapers\IScraper.cs" />
+    <Compile Include="Scrapers\IScraperFactory.cs" />
+    <Compile Include="Scrapers\NA\GB\MeetingScraper.cs" />
+    <Compile Include="Scrapers\NA\GB\RegionScraper.cs" />
+    <Compile Include="Dialogs\SaveFileDialog.cs" />
+    <Compile Include="Scrapers\ScraperFactory.cs" />
+    <Compile Include="Utils\DateTimeUtil.cs" />
+    <Compile Include="Utils\StringUtil.cs" />
+    <Compile Include="Utils\Wpf32Window.cs" />
+    <Compile Include="ViewModels\MainViewModel.cs" />
+    <Compile Include="ViewModels\OptionViewModel.cs" />
+    <Compile Include="ViewModels\ViewModelLocator.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="OptionWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Content Include="Browser\chrome.dll" />
+    <Content Include="Browser\chrome.exe" />
+    <Content Include="Browser\chrome_elf.dll" />
+    <Content Include="Browser\chrome_proxy.exe" />
+    <Content Include="Browser\chrome_pwa_launcher.exe" />
+    <Content Include="Browser\D3DCompiler_47.dll" />
+    <Content Include="Browser\elevation_service.exe" />
+    <Content Include="Browser\eventlog_provider.dll" />
+    <Content Include="Browser\interactive_ui_tests.exe" />
+    <Content Include="Browser\libEGL.dll" />
+    <Content Include="Browser\libGLESv2.dll" />
+    <Content Include="Browser\mojo_core.dll" />
+    <Content Include="Browser\notification_helper.exe" />
+    <Content Include="Browser\vk_swiftshader.dll" />
+    <Content Include="Browser\vulkan-1.dll" />
+    <Content Include="NLog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="..\.editorconfig">
+      <Link>.editorconfig</Link>
+    </None>
+    <None Include="Browser\100.0.4889.0.manifest" />
+    <None Include="Browser\chrome_100_percent.pak" />
+    <None Include="Browser\chrome_200_percent.pak" />
+    <None Include="Browser\First Run" />
+    <None Include="Browser\icudtl.dat" />
+    <None Include="Browser\nacl_irt_x86_64.nexe" />
+    <None Include="Browser\resources.pak" />
+    <None Include="Browser\v8_context_snapshot.bin" />
+    <None Include="Browser\vk_swiftshader_icd.json" />
+    <None Include="organisations.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="uk-cities.csv">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CsvHelper">
+      <Version>27.2.1</Version>
+    </PackageReference>
+    <PackageReference Include="GoogleMaps.LocationServices">
+      <Version>1.2.0.5</Version>
+    </PackageReference>
+    <PackageReference Include="HtmlAgilityPack">
+      <Version>1.11.17</Version>
+    </PackageReference>
+    <PackageReference Include="HttpToSocks5Proxy">
+      <Version>1.4.0</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Data.SqlClient.SNI">
+      <Version>1.0.19235.1</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite">
+      <Version>3.1.1</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Net.Http">
+      <Version>2.0.20710</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Win32.Primitives">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="MvvmLight">
+      <Version>5.4.1.1</Version>
+    </PackageReference>
+    <PackageReference Include="NETStandard.Library">
+      <Version>2.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.3</Version>
+    </PackageReference>
+    <PackageReference Include="NLog.Config">
+      <Version>4.6.8</Version>
+    </PackageReference>
+    <PackageReference Include="PuppeteerSharp">
+      <Version>8.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="RestSharp">
+      <Version>106.12.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.AppContext">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Collections">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Collections.Concurrent">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Console">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Diagnostics.Debug">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Diagnostics.Tools">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Diagnostics.Tracing">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Globalization">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Globalization.Calendars">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.IO.Compression">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.IO.Compression.ZipFile">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.IO.FileSystem">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Linq">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Linq.Expressions">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Net.Primitives">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Net.Sockets">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.ObjectModel">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Reflection">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Reflection.Extensions">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Reflection.Primitives">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Resources.ResourceManager">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Runtime.Extensions">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Runtime.Handles">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Runtime.InteropServices">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Runtime.InteropServices.RuntimeInformation">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Runtime.Numerics">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Text.Encoding">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Text.Encoding.Extensions">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Text.RegularExpressions">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Threading">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Threading.Tasks">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Threading.Timer">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Xml.ReaderWriter">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Xml.XDocument">
+      <Version>4.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="what3words.dotnet.wrapper">
+      <Version>3.0.5</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

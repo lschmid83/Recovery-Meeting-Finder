@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\lawre\\Documents\\GitHub\\Recovery-Meeting-Finder\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{658E34A8-DED9-4D79-9A11-1E2D89FC489C}|RMF.MeetingWebsiteScraper\\RMF.MeetingWebsiteScraper.csproj|c:\\users\\lawre\\documents\\github\\recovery-meeting-finder\\rmf.meetingwebsitescraper\\utils\\filepathhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{658E34A8-DED9-4D79-9A11-1E2D89FC489C}|RMF.MeetingWebsiteScraper\\RMF.MeetingWebsiteScraper.csproj|solutionrelative:rmf.meetingwebsitescraper\\utils\\filepathhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{658E34A8-DED9-4D79-9A11-1E2D89FC489C}|RMF.MeetingWebsiteScraper\\RMF.MeetingWebsiteScraper.csproj|c:\\users\\lawre\\documents\\github\\recovery-meeting-finder\\rmf.meetingwebsitescraper\\scrapers\\aa\\gb\\meetingscraper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{658E34A8-DED9-4D79-9A11-1E2D89FC489C}|RMF.MeetingWebsiteScraper\\RMF.MeetingWebsiteScraper.csproj|solutionrelative:rmf.meetingwebsitescraper\\scrapers\\aa\\gb\\meetingscraper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FilePathHelper.cs",
+              "DocumentMoniker": "C:\\Users\\lawre\\Documents\\GitHub\\Recovery-Meeting-Finder\\RMF.MeetingWebsiteScraper\\Utils\\FilePathHelper.cs",
+              "RelativeDocumentMoniker": "RMF.MeetingWebsiteScraper\\Utils\\FilePathHelper.cs",
+              "ToolTip": "C:\\Users\\lawre\\Documents\\GitHub\\Recovery-Meeting-Finder\\RMF.MeetingWebsiteScraper\\Utils\\FilePathHelper.cs",
+              "RelativeToolTip": "RMF.MeetingWebsiteScraper\\Utils\\FilePathHelper.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAcwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T12:19:21.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MeetingScraper.cs",
+              "DocumentMoniker": "C:\\Users\\lawre\\Documents\\GitHub\\Recovery-Meeting-Finder\\RMF.MeetingWebsiteScraper\\Scrapers\\AA\\GB\\MeetingScraper.cs",
+              "RelativeDocumentMoniker": "RMF.MeetingWebsiteScraper\\Scrapers\\AA\\GB\\MeetingScraper.cs",
+              "ToolTip": "C:\\Users\\lawre\\Documents\\GitHub\\Recovery-Meeting-Finder\\RMF.MeetingWebsiteScraper\\Scrapers\\AA\\GB\\MeetingScraper.cs",
+              "RelativeToolTip": "RMF.MeetingWebsiteScraper\\Scrapers\\AA\\GB\\MeetingScraper.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAAADMAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T12:19:11.047Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

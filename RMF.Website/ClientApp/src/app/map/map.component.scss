@@ -1,0 +1,14 @@
+@import '../../variables.scss';
+
+#map {
+  height: 75%;
+  width: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+@media print {
+  #map {
+    height: 600px !important;
+  }
+}

@@ -1,0 +1,133 @@
+﻿<Window x:Class="RMF.MeetingWebsiteScraper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        DataContext="{Binding Main, Source={StaticResource Locator}}"
+        Title="{Binding AppTitle}" Height="600" Width="1024" WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="35"/>
+            <RowDefinition Height="22"/>
+        </Grid.RowDefinitions>
+        <Menu Grid.Row="0">
+            <Menu>
+                <MenuItem Header="_File">
+                    <MenuItem Header="_Exit" Name="Exit" Command="{Binding ExitApplication}" />
+                </MenuItem>
+                <MenuItem Header="_Tools">
+                    <MenuItem Header="_Options" Name="Options" Command="{Binding ShowOptionsWindow}" />
+                </MenuItem>
+                <MenuItem Header="_Help">
+                    <MenuItem Header="_About Meeting Website Scraper" Name="About" Command="{Binding AboutApplication}" />
+                </MenuItem>
+            </Menu>
+        </Menu>
+        <Grid Grid.Row="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="350" />
+                    <ColumnDefinition Width="*" MaxWidth="350" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Content="Organisation" Margin="9,0,0,0" />
+                <ComboBox ItemsSource="{Binding Organisations}"
+                          SelectedItem="{Binding Path=SelectedOrganisation}"  
+                          SelectedIndex="0"
+                          Margin="14,0,0,0" Grid.Row="1">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap"></TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Label Content="Date" Margin="9,0,0,0" Grid.Column="1" />
+                <DatePicker SelectedDate="{Binding
+                            Path=SelectedDate,
+                            Mode=TwoWay,
+                            TargetNullValue={x:Static sys:DateTime.Now}}"
+                            Margin="14,0,0,0" Grid.Row="1" Grid.Column="1"  />
+                <Label Content="Website" Margin="9,0,0,0" Grid.Row="2" Grid.Column="0" />
+                <ComboBox ItemsSource="{Binding SelectedOrganisation.Websites}"
+                          SelectedItem="{Binding SelectedWebsite}"
+                          Margin="14,0,0,0" 
+                          Grid.Row="3">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap"></TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Label Content="Region" Margin="9,0,0,0" Grid.Row="2" Grid.Column="1" />
+                <ComboBox ItemsSource="{Binding Regions}"
+                          SelectedItem="{Binding Path=SelectedRegion}"  
+                          SelectedIndex="0"
+                          Margin="14,0,0,0" Grid.Row="3" Grid.Column="1">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap"></TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Label Content="Output" Margin="9,0,0,0" Grid.Row="4" />
+                <TextBox Text="{Binding OutputPath}" IsReadOnly="True"
+                         Margin="14,0,70,0" Grid.Row="5" Grid.ColumnSpan="2" />
+                <Button Command="{Binding SaveFileCommand}" 
+                        Content="Browse"
+                        Width="60" HorizontalAlignment="Right"
+                        Margin="5,0,0,0" Grid.Row="5" Grid.ColumnSpan="2" />
+                <Label Content="Meetings" Margin="9,0,0,0" Grid.Row="6" />
+                <DataGrid ItemsSource="{Binding Meetings}"
+                          x:Name="MeetingsDataGrid"
+                          AutoGenerateColumns="True"
+                          VerticalAlignment="Stretch" 
+                          IsReadOnly="True"
+                          Margin="14,0,14,0" Grid.Row="7" Grid.ColumnSpan="3">
+                </DataGrid>
+                <CheckBox IsChecked="{Binding ScrapeGeoLocations}" Content="Scrape geolocations" HorizontalAlignment="Left" 
+                          Margin="20,4,0,0" Grid.Row="1" Grid.Column="3"/>
+                <CheckBox IsChecked="{Binding RemoveInvalidMeetings}" Content="Remove invalid meetings" HorizontalAlignment="Left" 
+                          Margin="20,5,0,0" Grid.Row="2" Grid.Column="3"/>
+                <CheckBox IsChecked="{Binding DownloadAdditionalData}" Content="Download additional data" HorizontalAlignment="Left" 
+                          Margin="20,4,0,0" Grid.Row="3" Grid.Column="3"/>
+                <Label Content="Results Limit" Margin="0,-2,70,0" HorizontalAlignment="Right" Grid.Row="6" Grid.Column="3" />
+                <TextBox Text="{Binding ResultsLimit}" PreviewTextInput="NumberValidationTextBox"
+                         Margin="0,-2,15,0" Width="50" Height="19" HorizontalAlignment="Right" Grid.Row="6" Grid.Column="3" />
+            </Grid>
+        </Grid>
+        <Button Command="{Binding SaveButtonCommand}" CommandParameter="{Binding ElementName=MeetingsDataGrid}"
+                Content="Save" 
+                HorizontalAlignment="Right" 
+                Width="50"  Height="22" Margin="0,0,14,0" Grid.Row="2"  />
+        <StatusBar Grid.Row="3">
+            <StatusBarItem>
+                <ProgressBar x:Name="ProgressBar" Visibility="{Binding StatusProgressVisible}" IsIndeterminate="True" Margin="10,0,0,0" Width="50" Height="15" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusText}"
+                           Margin="0,0,0,0" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

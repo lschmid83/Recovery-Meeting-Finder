@@ -1,0 +1,27 @@
+:host ::ng-deep #footer {
+  margin-left: 0px !important;
+  margin-right: 0px !important;
+}
+
+:host ::ng-deep #copyright {
+  margin-left: 0px !important;
+  margin-right: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+:host ::ng-deep #social-media {
+  margin-left: 0px !important;
+  margin-right: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+:host ::ng-deep .top-banner {
+  padding-left: 32px !important;
+}
+
+@media only screen and (max-width: 470px) {
+  :host ::ng-deep .top-banner {
+    padding-right: 15px !important;
+    padding-left: 15px !important;
+  }
+}
